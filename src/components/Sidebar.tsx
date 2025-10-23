@@ -17,18 +17,25 @@ import {
   Menu,
   ChevronsLeft,
 } from 'lucide-react'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { useAuth } from '../auth/AuthContext'
 
-type SidebarProps = {
-  collapsed: boolean
-  onToggle: () => void
-}
+const STORAGE_KEY = 'ui.sidebar.collapsed'
 
-export function Sidebar({ collapsed, onToggle }: SidebarProps) {
+export function Sidebar() {
   const { usuario } = useAuth()
+  const [collapsed, setCollapsed] = useState<boolean>(() => {
+    try { return localStorage.getItem(STORAGE_KEY) === '1' } catch { return false }
+  })
+
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE_KEY, collapsed ? '1' : '0') } catch {}
+  }, [collapsed])
+
   const hasPermission = (roles: string[]) => !roles.length || roles.includes(usuario?.rol || '')
+
+  const onToggle = () => setCollapsed((s) => !s)
 
   return (
     <aside

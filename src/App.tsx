@@ -50,64 +50,74 @@ export function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={
-          <RequireAuth roles={["ADMINISTRADOR"]}><Register /></RequireAuth>
+          <RequireAuth roles={["ADMINISTRADOR"]}>
+            <MainLayout>
+              <Register />
+            </MainLayout>
+          </RequireAuth>
         } />
-        <Route element={<MainLayout />}>
-          <Route path="/" element={<RequireAuth><Dashboard /></RequireAuth>} />
+        <Route path="/*" element={
+          <RequireAuth>
+            <MainLayout>
+              <Routes>
+                <Route path="/" element={<Dashboard />} />
 
-          <Route path="/productos" element={<RequireAuth><ProductosList /></RequireAuth>} />
-          <Route path="/productos/nuevo" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProductoForm mode="create" /></RequireAuth>} />
-          <Route path="/productos/:id" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProductoForm mode="edit" /></RequireAuth>} />
+                <Route path="/productos" element={<ProductosList />} />
+                <Route path="/productos/nuevo" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProductoForm mode="create" /></RequireAuth>} />
+                <Route path="/productos/:id" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProductoForm mode="edit" /></RequireAuth>} />
 
-          <Route path="/ordenes" element={<RequireAuth><OrdenesList /></RequireAuth>} />
-          <Route path="/ordenes/nueva" element={<RequireAuth><OrdenNueva /></RequireAuth>} />
-          <Route path="/ordenes/:id" element={<RequireAuth><OrdenDetalle /></RequireAuth>} />
-          <Route path="/ordenes/:id/editar" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><OrdenEditar /></RequireAuth>} />
-          <Route path="/ordenes/:id/cobro" element={<RequireAuth><Cobro /></RequireAuth>} />
-          <Route path="/ventas/:id/recibo" element={<RequireAuth><Recibo /></RequireAuth>} />
+                <Route path="/ordenes" element={<OrdenesList />} />
+                <Route path="/ordenes/nueva" element={<OrdenNueva />} />
+                <Route path="/ordenes/:id" element={<OrdenDetalle />} />
+                <Route path="/ordenes/:id/editar" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><OrdenEditar /></RequireAuth>} />
+                <Route path="/ordenes/:id/cobro" element={<Cobro />} />
+                <Route path="/ventas/:id/recibo" element={<Recibo />} />
 
-          <Route path="/clientes" element={<RequireAuth><ClientesList /></RequireAuth>} />
-          <Route path="/clientes/nuevo" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><ClienteForm mode="create" /></RequireAuth>} />
-          <Route path="/clientes/:id" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><ClienteForm mode="edit" /></RequireAuth>} />
+                <Route path="/clientes" element={<ClientesList />} />
+                <Route path="/clientes/nuevo" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><ClienteForm mode="create" /></RequireAuth>} />
+                <Route path="/clientes/:id" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><ClienteForm mode="edit" /></RequireAuth>} />
 
-          <Route path="/vehiculos" element={<RequireAuth><VehiculosList /></RequireAuth>} />
-          <Route path="/vehiculos/nuevo" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><VehiculoForm mode="create" /></RequireAuth>} />
-          <Route path="/vehiculos/:id" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><VehiculoForm mode="edit" /></RequireAuth>} />
+                <Route path="/vehiculos" element={<VehiculosList />} />
+                <Route path="/vehiculos/nuevo" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><VehiculoForm mode="create" /></RequireAuth>} />
+                <Route path="/vehiculos/:id" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><VehiculoForm mode="edit" /></RequireAuth>} />
 
-          {/* Nuevos módulos */}
-          <Route path="/bodegas" element={<RequireAuth><BodegasListado /></RequireAuth>} />
-          <Route path="/bodegas/nueva" element={<RequireAuth roles={["ADMINISTRADOR"]}><BodegaForm mode='create' /></RequireAuth>} />
-          <Route path="/bodegas/:id" element={<RequireAuth roles={["ADMINISTRADOR"]}><BodegaForm mode='edit' /></RequireAuth>} />
+                {/* Nuevos módulos */}
+                <Route path="/bodegas" element={<BodegasListado />} />
+                <Route path="/bodegas/nueva" element={<RequireAuth roles={["ADMINISTRADOR"]}><BodegaForm mode='create' /></RequireAuth>} />
+                <Route path="/bodegas/:id" element={<RequireAuth roles={["ADMINISTRADOR"]}><BodegaForm mode='edit' /></RequireAuth>} />
 
-          <Route path="/inventarios/existencias" element={<RequireAuth><Existencias /></RequireAuth>} />
-          <Route path="/inventarios/ajustes" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Ajustes /></RequireAuth>} />
-          <Route path="/inventarios/movimientos" element={<RequireAuth><Movimientos /></RequireAuth>} />
+                <Route path="/inventarios/existencias" element={<Existencias />} />
+                <Route path="/inventarios/ajustes" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Ajustes /></RequireAuth>} />
+                <Route path="/inventarios/movimientos" element={<Movimientos />} />
 
-          <Route path="/caja" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><CajaEstado /></RequireAuth>} />
+                <Route path="/caja" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><CajaEstado /></RequireAuth>} />
 
-          <Route path="/ventas" element={<RequireAuth><VentasListado /></RequireAuth>} />
-          <Route path="/ventas/:id" element={<RequireAuth><VentaDetalle /></RequireAuth>} />
+                <Route path="/ventas" element={<VentasListado />} />
+                <Route path="/ventas/:id" element={<VentaDetalle />} />
 
-          <Route path="/facturacion" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><FacturacionListado /></RequireAuth>} />
+                <Route path="/facturacion" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><FacturacionListado /></RequireAuth>} />
 
-          <Route path="/cierres" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><CierresListado /></RequireAuth>} />
-          <Route path="/cierres/generar" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><GenerarCierre /></RequireAuth>} />
+                <Route path="/cierres" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><CierresListado /></RequireAuth>} />
+                <Route path="/cierres/generar" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><GenerarCierre /></RequireAuth>} />
 
-          <Route path="/catalogos/categorias" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Categorias /></RequireAuth>} />
-          <Route path="/catalogos/marcas" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Marcas /></RequireAuth>} />
-          <Route path="/catalogos/asignacion" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Asignacion /></RequireAuth>} />
+                <Route path="/catalogos/categorias" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Categorias /></RequireAuth>} />
+                <Route path="/catalogos/marcas" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Marcas /></RequireAuth>} />
+                <Route path="/catalogos/asignacion" element={<RequireAuth roles={["ADMINISTRADOR", "SECRETARIA"]}><Asignacion /></RequireAuth>} />
 
-          <Route path="/usuarios" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuariosListado /></RequireAuth>} />
-          <Route path="/usuarios/nuevo" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuarioForm /></RequireAuth>} />
-          <Route path="/usuarios/:id" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuarioForm /></RequireAuth>} />
-          <Route path="/proveedores" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProveedoresList /></RequireAuth>} />
-          <Route path="/proveedores/nuevo" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProveedorForm /></RequireAuth>} />
-          <Route path="/compras/nueva" element={<RequireAuth roles={["ADMINISTRADOR"]}><RegistroCompra /></RequireAuth>} />
+                <Route path="/usuarios" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuariosListado /></RequireAuth>} />
+                <Route path="/usuarios/nuevo" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuarioForm /></RequireAuth>} />
+                <Route path="/usuarios/:id" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuarioForm /></RequireAuth>} />
+                <Route path="/proveedores" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProveedoresList /></RequireAuth>} />
+                <Route path="/proveedores/nuevo" element={<RequireAuth roles={["ADMINISTRACLErsionADORES"]}><ProveedorForm /></RequireAuth>} />
+                <Route path="/compras/nueva" element={<RequireAuth roles={["ADMINISTRADOR"]}><RegistroCompra /></RequireAuth>} />
 
-          <Route path="/perfil" element={<RequireAuth><Perfil /></RequireAuth>} />
+                <Route path="/perfil" element={<Perfil />} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </MainLayout>
+          </RequireAuth>
+        } />
       </Routes>
     </AuthProvider>
     </ToastProvider>

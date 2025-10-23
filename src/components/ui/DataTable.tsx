@@ -7,7 +7,7 @@ import {
   flexRender,
 } from '@tanstack/react-table'
 import type { ColumnDef, SortingState } from '@tanstack/react-table'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Table, TBody, Td, THead, Th, Tr } from './Table'
 import { ChevronLeft, ChevronRight, SortAsc, SortDesc } from 'lucide-react'
 
@@ -52,7 +52,7 @@ export function DataTable<TData, TValue>({
       <Table>
         <THead>
           {table.getHeaderGroups().map((headerGroup) => (
-            <Tr key={headerGroup.id}>
+            <React.Fragment key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <Th key={header.id} colSpan={header.colSpan}>
                   {header.isPlaceholder ? null : (
@@ -76,7 +76,7 @@ export function DataTable<TData, TValue>({
                   )}
                 </Th>
               ))}
-            </Tr>
+            </React.Fragment>
           ))}
         </THead>
         <TBody>
