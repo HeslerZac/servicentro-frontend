@@ -24,7 +24,8 @@ type FormData = z.infer<typeof schema>
 export default function Ajustes() {
   const { ajustar } = useInventarios()
   const { isFechaCerrada } = usePeriodoCerrado()
-  const { data: productos } = useProductos().list()
+  const { data: productosResp } = useProductos().list()
+  const productos = (productosResp as any)?.items ?? []
   const { data: bodegas } = useBodegas().list()
   const { data: existencias } = useInventarios().existencias()
 
