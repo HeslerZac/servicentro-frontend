@@ -45,7 +45,7 @@ export function DataTable<TData, TValue>({
           type="text"
           value={globalFilter ?? ''}
           onChange={(e) => setGlobalFilter(e.target.value)}
-          className="input max-w-sm"
+          className="input max-w-sm bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]"
           placeholder="Buscar en todas las columnas..."
         />
       </div>
@@ -76,6 +76,7 @@ export function DataTable<TData, TValue>({
                   )}
                 </Th>
               ))}
+
             </React.Fragment>
           ))}
         </THead>
@@ -91,7 +92,7 @@ export function DataTable<TData, TValue>({
           ))}
         </TBody>
       </Table>
-      <div className="flex items-center justify-between mt-4 text-sm">
+      <div className="flex items-center justify-between mt-4 text-sm text-[#5B6672]">
         <div>
           Página {' '}
           <strong>
@@ -101,14 +102,14 @@ export function DataTable<TData, TValue>({
         </div>
         <div className="flex items-center gap-2">
           <button
-            className="btn btn-secondary p-2 disabled:opacity-50"
+            className="btn bg-[#013f7c] text-white p-2 disabled:opacity-50"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
             <ChevronLeft size={16} />
           </button>
           <button
-            className="btn btn-secondary p-2 disabled:opacity-50"
+            className="btn bg-[#013f7c] text-white p-2 disabled:opacity-50"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >

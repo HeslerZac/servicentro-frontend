@@ -45,7 +45,7 @@ export function VehiculoForm({ mode }: { mode: 'create' | 'edit' }) {
     } catch (e: any) { toast.error(e?.response?.data?.message || 'Error guardando vehículo') }
   }
 
-  if (loading) return <div className="flex items-center gap-2 text-sm text-gray-600"><Spinner /> Cargando...</div>
+  if (loading) return <div className="flex items-center gap-2 text-sm text-[#5B6672]"><Spinner /> Cargando...</div>
 
   return (
     <div className="max-w-xl">
@@ -54,12 +54,12 @@ export function VehiculoForm({ mode }: { mode: 'create' | 'edit' }) {
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label className="label">Placa</label>
-              <input className="input" name="placa" value={form.placa} onChange={onChange} required />
+              <label className="label text-[#5B6672]">Placa</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" name="placa" value={form.placa} onChange={onChange} required />
             </div>
             <div>
-              <label className="label">Cliente</label>
-              <select className="input" name="clienteId" value={form.clienteId || ''} onChange={onChange}>
+              <label className="label text-[#5B6672]">Cliente</label>
+              <select className="input bg-[#D9D9D9] text-[#9F9F9F]" name="clienteId" value={form.clienteId || ''} onChange={onChange}>
                 <option value="">Seleccione</option>
                 {clientes.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
               </select>
@@ -67,25 +67,25 @@ export function VehiculoForm({ mode }: { mode: 'create' | 'edit' }) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div>
-              <label className="label">Marca</label>
-              <input className="input" name="marca" value={form.marca || ''} onChange={onChange} />
+              <label className="label text-[#5B6672]">Marca</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" name="marca" value={form.marca || ''} onChange={onChange} />
             </div>
             <div>
-              <label className="label">Línea</label>
-              <input className="input" name="linea" value={form.linea || ''} onChange={onChange} />
+              <label className="label text-[#5B6672]">Línea</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" name="linea" value={form.linea || ''} onChange={onChange} />
             </div>
             <div>
-              <label className="label">Modelo</label>
-              <input className="input" name="modelo" value={form.modelo || ''} onChange={onChange} />
+              <label className="label text-[#5B6672]">Modelo</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" name="modelo" value={form.modelo || ''} onChange={onChange} />
             </div>
           </div>
           <div>
-            <label className="label">Color</label>
-            <input className="input" name="color" value={form.color || ''} onChange={onChange} />
+            <label className="label text-[#5B6672]">Color</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" name="color" value={form.color || ''} onChange={onChange} />
           </div>
           <div className="flex gap-2">
-            <button className="btn" type="submit">Guardar</button>
-            <button className="btn btn-secondary" type="button" onClick={()=>nav('/vehiculos')}>Cancelar</button>
+            <button className="btn bg-[#ffd322] text-black" type="submit">Guardar</button>
+            <button className="btn bg-[#013f7c] text-white" type="button" onClick={()=>nav('/vehiculos')}>Cancelar</button>
           </div>
         </form>
       </Card>

@@ -59,24 +59,24 @@ export function RegistroCompra() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="label">Proveedor</label>
-              <select className="input" {...register('proveedorId')}>
+              <label className="label text-[#5B6672]">Proveedor</label>
+              <select className="input bg-[#D9D9D9] text-[#9F9F9F]" {...register('proveedorId')}>
                 <option value="">Seleccione un proveedor</option>
                 {proveedores?.map((p: any) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
               </select>
-              {errors.proveedorId && <p className="text-red-500 text-sm">{errors.proveedorId.message}</p>}
+              {errors.proveedorId && <p className="text-[#FF0303] text-sm">{errors.proveedorId.message}</p>}
             </div>
             <div>
-              <label className="label">Fecha</label>
-              <input type="date" className="input" {...register('fecha')} />
-              {errors.fecha && <p className="text-red-500 text-sm">{errors.fecha.message}</p>}
+              <label className="label text-[#5B6672]">Fecha</label>
+              <input type="date" className="input bg-[#D9D9D9] text-[#9F9F9F]" {...register('fecha')} />
+              {errors.fecha && <p className="text-[#FF0303] text-sm">{errors.fecha.message}</p>}
             </div>
           </div>
 
           <div className="space-y-2">
             <div className="flex justify-between items-center">
-              <h3 className="font-semibold">Productos</h3>
-              <button type="button" className="btn btn-secondary" onClick={() => setPickerOpen(true)}>Buscar Producto</button>
+              <h3 className="font-semibold text-[#5B6672]">Productos</h3>
+              <button type="button" className="btn bg-[#013f7c] text-white" onClick={() => setPickerOpen(true)}>Buscar Producto</button>
             </div>
             {fields.map((field, index) => {
               const cantidad = Number(watch(`detalles.${index}.cantidad`) || 0);
@@ -85,25 +85,25 @@ export function RegistroCompra() {
               return (
                 <div key={field.id} className="grid grid-cols-6 gap-2 items-center">
                   <div className="col-span-2 text-sm">
-                    <div className="font-medium">{detalleUI[index]?.producto || 'Producto seleccionado'}</div>
-                    <div className="text-gray-600">{detalleUI[index]?.bodega || ''}</div>
+                    <div className="font-medium text-[#5B6672]">{detalleUI[index]?.producto || 'Producto seleccionado'}</div>
+                    <div className="text-[#838EAD]">{detalleUI[index]?.bodega || ''}</div>
                   </div>
-                  <input type="number" className="input" placeholder="Cantidad" {...register(`detalles.${index}.cantidad`, { valueAsNumber: true })} />
-                  <input type="number" className="input" placeholder="Costo Unitario" {...register(`detalles.${index}.costoUnitario`, { valueAsNumber: true })} />
-                  <div className="text-right">Q {subtotal}</div>
-                  <button type="button" className="btn btn-danger" onClick={() => { remove(index); setDetalleUI((prev) => prev.filter((_, i) => i !== index)); }}>Quitar</button>
+                  <input type="number" className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" placeholder="Cantidad" {...register(`detalles.${index}.cantidad`, { valueAsNumber: true })} />
+                  <input type="number" className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" placeholder="Costo Unitario" {...register(`detalles.${index}.costoUnitario`, { valueAsNumber: true })} />
+                  <div className="text-right text-[#5B6672]">Q {subtotal}</div>
+                  <button type="button" className="btn bg-[#FF0303] text-white" onClick={() => { remove(index); setDetalleUI((prev) => prev.filter((_, i) => i !== index)); }}>Quitar</button>
                 </div>
               );
             })}
           </div>
 
           <div className="flex justify-end gap-8 items-center border-t pt-3 mt-4 text-sm">
-            <div className="text-gray-600">
-              Total: <span className="font-semibold">Q {fields.reduce((acc, _f, i) => acc + Number(watch(`detalles.${i}.cantidad`) || 0) * Number(watch(`detalles.${i}.costoUnitario`) || 0), 0).toFixed(2)}</span>
+            <div className="text-[#838EAD]">
+              Total: <span className="font-semibold text-[#5B6672]">Q {fields.reduce((acc, _f, i) => acc + Number(watch(`detalles.${i}.cantidad`) || 0) * Number(watch(`detalles.${i}.costoUnitario`) || 0), 0).toFixed(2)}</span>
             </div>
             <div className="flex gap-2">
-              <button type="button" className="btn btn-secondary" onClick={() => navigate('/')}>Cancelar</button>
-              <button type="submit" className="btn">Guardar Compra</button>
+              <button type="button" className="btn bg-[#013f7c] text-white" onClick={() => navigate('/')}>Cancelar</button>
+              <button type="submit" className="btn bg-[#ffd322] text-black">Guardar Compra</button>
             </div>
           </div>
         </form>

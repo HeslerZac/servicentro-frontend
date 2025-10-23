@@ -188,7 +188,7 @@ export function OrdenNueva() {
 
   if (loading)
     return (
-      <div className="flex items-center gap-2 text-sm text-gray-600">
+      <div className="flex items-center gap-2 text-sm text-[#5B6672]">
         <Spinner /> Cargando datos...
       </div>
     )
@@ -201,8 +201,8 @@ export function OrdenNueva() {
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="label">Número</label>
-                <input className="input" value={numero} onChange={(e) => setNumero(e.target.value)} required />
+                <label className="label text-[#5B6672]">Número</label>
+                <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={numero} onChange={(e) => setNumero(e.target.value)} required />
               </div>
               <div>
                 <Combobox<any>
@@ -239,14 +239,14 @@ export function OrdenNueva() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn bg-[#013f7c] text-white"
                 onClick={() => setQuickClienteOpen(true)}
               >
                 + Crear cliente
               </button>
               <button
                 type="button"
-                className="btn btn-secondary"
+                className="btn bg-[#013f7c] text-white"
                 disabled={!clienteId || clienteId === CLIENTE_CF.id}
                 onClick={() => setQuickVehiculoOpen(true)}
               >
@@ -255,16 +255,16 @@ export function OrdenNueva() {
             </div>
 
             <div>
-              <label className="label">Observaciones</label>
-              <input className="input" value={observaciones} onChange={(e) => setObservaciones(e.target.value)} />
+              <label className="label text-[#5B6672]">Observaciones</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={observaciones} onChange={(e) => setObservaciones(e.target.value)} />
             </div>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Productos</h3>
+                <h3 className="font-semibold text-[#5B6672]">Productos</h3>
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn bg-[#013f7c] text-white"
                   onClick={() => setPickerOpen(true)}
                 >
                   Buscar producto
@@ -273,18 +273,18 @@ export function OrdenNueva() {
               {lineasProd.map((l, idx) => (
                 <div key={idx} className="grid grid-cols-6 gap-3 items-center">
                   <div className="col-span-2">
-                    <p className="font-medium">{l.producto.descripcion}</p>
-                    <p className="text-xs text-gray-500">Bodega: {l.bodega.nombre}</p>
+                    <p className="font-medium text-[#5B6672]">{l.producto.descripcion}</p>
+                    <p className="text-xs text-[#838EAD]">Bodega: {l.bodega.nombre}</p>
                   </div>
                   <input
-                    className="input"
+                    className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]"
                     type="number"
                     value={l.cantidad}
                     onChange={(e) => updateLineaProd(idx, Number(e.target.value))}
                   />
-                  <p className="text-sm text-right">Q {l.precioUnitario.toFixed(2)}</p>
-                  <p className="text-sm font-semibold text-right">Q {(l.cantidad * l.precioUnitario).toFixed(2)}</p>
-                  <button type="button" className="btn btn-ghost" onClick={() => onRemoveLineaProd(idx)}>
+                  <p className="text-sm text-right text-[#5B6672]">Q {l.precioUnitario.toFixed(2)}</p>
+                  <p className="text-sm font-semibold text-right text-[#5B6672]">Q {(l.cantidad * l.precioUnitario).toFixed(2)}</p>
+                  <button type="button" className="btn text-[#013f7c] hover:bg-gray-100" onClick={() => onRemoveLineaProd(idx)}>
                     Quitar
                   </button>
                 </div>
@@ -293,21 +293,21 @@ export function OrdenNueva() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold">Servicios</h3>
-                <button type="button" className="btn btn-secondary" onClick={onAddLineaServ}>
+                <h3 className="font-semibold text-[#5B6672]">Servicios</h3>
+                <button type="button" className="btn bg-[#013f7c] text-white" onClick={onAddLineaServ}>
                   Agregar servicio
                 </button>
               </div>
               {lineasServ.map((l, idx) => (
                 <div key={idx} className="grid grid-cols-5 gap-3">
                   <input
-                    className="input col-span-2"
+                    className="input col-span-2 bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]"
                     placeholder="Descripción"
                     value={l.descripcion || ''}
                     onChange={(e) => onChangeLineaServ(idx, { descripcion: e.target.value })}
                   />
                   <input
-                    className="input"
+                    className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]"
                     type="number"
                     step="0.01"
                     placeholder="Precio"
@@ -318,10 +318,10 @@ export function OrdenNueva() {
                       })
                     }
                   />
-                  <p className="input bg-gray-50 flex items-center justify-between font-medium">
+                  <p className="input bg-[#ECF2F8] flex items-center justify-between font-medium text-[#5B6672]">
                     Q {Number(l.precio || 0).toFixed(2)}
                   </p>
-                  <button type="button" className="btn btn-ghost" onClick={() => onRemoveLineaServ(idx)}>
+                  <button type="button" className="btn text-[#013f7c] hover:bg-gray-100" onClick={() => onRemoveLineaServ(idx)}>
                     Quitar
                   </button>
                 </div>
@@ -329,22 +329,22 @@ export function OrdenNueva() {
             </div>
 
             <div className="flex items-center justify-end gap-6 text-sm">
-              <div className="text-gray-600">
-                Total productos: <span className="font-medium">Q {totalProductos.toFixed(2)}</span>
+              <div className="text-[#838EAD]">
+                Total productos: <span className="font-medium text-[#5B6672]">Q {totalProductos.toFixed(2)}</span>
               </div>
-              <div className="text-gray-600">
-                Total servicios: <span className="font-medium">Q {totalServicios.toFixed(2)}</span>
+              <div className="text-[#838EAD]">
+                Total servicios: <span className="font-medium text-[#5B6672]">Q {totalServicios.toFixed(2)}</span>
               </div>
-              <div className="text-gray-900">
+              <div className="text-[#5B6672]">
                 Total: <span className="font-semibold">Q {total.toFixed(2)}</span>
               </div>
             </div>
 
             <div className="flex gap-2">
-              <button className="btn btn-primary" type="submit">
+              <button className="btn bg-[#ffd322] text-black" type="submit">
                 Crear orden
               </button>
-              <button className="btn btn-secondary" type="button" onClick={() => nav('/ordenes')}>
+              <button className="btn bg-[#013f7c] text-white" type="button" onClick={() => nav('/ordenes')}>
                 Cancelar
               </button>
             </div>

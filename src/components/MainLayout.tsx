@@ -39,29 +39,29 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   }, [dropdownRef])
 
   return (
-    <div className="min-h-screen w-full bg-gray-50 text-gray-900 flex">
+    <div className="min-h-screen w-full bg-[#ECF2F8] text-gray-900 flex">
       {isAuthenticated && <Sidebar />}
 
       <div className="flex-1 flex min-w-0 flex-col">
         <PeriodoCerradoProvider>
           {isAuthenticated && (
-            <header className="h-14 border-b bg-white">
+            <header className="h-14 border-b border-gray-200 bg-[#013f7c] text-white">
               <div className="h-full mx-auto max-w-7xl px-4 flex items-center justify-between">
-                <div className="text-sm text-gray-500">{isAuthenticated ? 'Panel de gestión' : 'Bienvenido'}</div>
-                <div className="flex items-center gap-3 text-sm">
+                <div className="text-lg font-semibold text-white">{isAuthenticated ? 'Panel de gestión' : 'Bienvenido'}</div>
+                <div className="flex items-center gap-4 text-sm">
                   {isAuthenticated && (
                     <div className="flex items-center gap-2">
-                      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs ${sesion ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}`}>
+                      <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ${sesion ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                         Caja: {sesion ? 'ABIERTA' : 'CERRADA'}
                       </span>
                       {sesion ? (
-                        <button className="btn btn-secondary btn-xs" onClick={() => setOpenCerrar(true)} disabled={cerrar.isPending}>
-                          Cerrar caja
-                        </button>
-                      ) : (
-                        <button className="btn btn-primary btn-xs" onClick={() => setOpenAbrir(true)} disabled={abrir.isPending}>
-                          Abrir caja
-                        </button>
+                                              <button className="btn bg-white text-[#013f7c] btn-sm" onClick={() => setOpenCerrar(true)} disabled={cerrar.isPending}>
+                                                Cerrar caja
+                                              </button>
+                                            ) : (
+                                              <button className="btn bg-[#ffd322] text-black btn-sm" onClick={() => setOpenAbrir(true)} disabled={abrir.isPending}>
+                                                Abrir caja
+                                              </button>
                       )}
                     </div>
                   )}
@@ -69,15 +69,15 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     <div className="relative" ref={dropdownRef}>
                       <button
                         onClick={() => setDropdownOpen(!dropdownOpen)}
-                        className="flex items-center gap-2 rounded-md px-3 py-2 hover:bg-gray-100"
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-white hover:bg-[#013f7c] transition-colors duration-200"
                       >
-                        <User size={18} />
-                        <span className="text-gray-700 hidden sm:inline">
+                        <User size={18} className="text-white" />
+                        <span className="hidden sm:inline">
                           {(usuario as any)?.nombre || usuario?.nombreUsuario} ({usuario?.rol})
                         </span>
                       </button>
                       {dropdownOpen && (
-                        <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10">
+                        <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 border border-gray-200">
                           <Link to="/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                             Mi Perfil
                           </Link>

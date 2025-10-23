@@ -21,7 +21,7 @@ export default function BodegasListado() {
 
   return (
     <Card>
-      <CardHeader title="Bodegas" actions={<div className="flex items-center gap-3">{esAdmin && <Link className="btn" to="/bodegas/nueva">Nueva</Link>}<label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={mostrarDesactivados} onChange={(e)=>setMostrarDesactivados(e.target.checked)} /> Mostrar desactivadas</label></div>} />
+      <CardHeader title="Bodegas" actions={<div className="flex items-center gap-3">{esAdmin && <Link className="btn bg-[#ffd322] text-black" to="/bodegas/nueva">Nueva</Link>}<label className="inline-flex items-center gap-2 text-sm text-[#5B6672]"><input type="checkbox" checked={mostrarDesactivados} onChange={(e)=>setMostrarDesactivados(e.target.checked)} /> Mostrar desactivadas</label></div>} />
       <Table>
         <THead>
           <Th>Código</Th>
@@ -39,8 +39,8 @@ export default function BodegasListado() {
               <Td>{b.estaActiva ? 'ACTIVA' : 'INACTIVA'}</Td>
               <Td>
                 <div className="flex gap-2">
-                  {esAdmin && <Link className="btn btn-secondary" to={`/bodegas/${b.id}`}>Editar</Link>}
-                  {esAdmin && <button className="btn" onClick={()=>onEliminar(b.id)} disabled={!b.estaActiva}>Desactivar</button>}
+                  {esAdmin && <Link className="btn bg-[#013f7c] text-white" to={`/bodegas/${b.id}`}>Editar</Link>}
+                  {esAdmin && <button className="btn bg-[#FF0303] text-white" onClick={()=>onEliminar(b.id)} disabled={!b.estaActiva}>Desactivar</button>}
                 </div>
               </Td>
             </Tr>

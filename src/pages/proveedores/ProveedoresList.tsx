@@ -17,12 +17,12 @@ export function ProveedoresList() {
     { accessorKey: 'telefono', header: 'Teléfono' },
   ], []);
 
-  if (isLoading) return <div>Cargando...</div>;
-  if (error) return <div className="text-red-500">{error.message}</div>;
+  if (isLoading) return <div className="text-[#5B6672]">Cargando...</div>;
+  if (error) return <div className="text-[#FF0303]">{error.message}</div>;
 
   return (
     <Card>
-      <CardHeader title="Proveedores" actions={<Link className="btn" to="/proveedores/nuevo">Nuevo</Link>} />
+      <CardHeader title="Proveedores" actions={<Link className="btn bg-[#ffd322] text-black" to="/proveedores/nuevo">Nuevo</Link>} />
       <DataTable columns={columns} data={items || []} />
     </Card>
   );

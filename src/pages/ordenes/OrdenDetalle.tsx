@@ -93,7 +93,7 @@ export function OrdenDetalle() {
   }
 
   if (loading) return <Card><CardHeader title="Detalle de Orden" /><SkeletonLines lines={8} /></Card>
-  if (!orden) return <div>No encontrada</div>
+  if (!orden) return <div className="text-[#5B6672]">No encontrada</div>
 
   const puedeEditar = esAdminOSec && orden.estado === 'EN_CURSO'
 
@@ -106,24 +106,24 @@ export function OrdenDetalle() {
             <div className="flex gap-2">
               {orden.estado === 'EN_CURSO' && (
                 <>
-                  {puedeEditar && <Link className="btn btn-secondary" to={`/ordenes/${orden.id}/editar`}>Editar</Link>}
-                  <button className="btn btn-secondary" onClick={onFinalizar}>Solo finalizar</button>
-                  <button className="btn" onClick={() => navigate(`/ordenes/${orden.id}/cobro`)}>Finalizar y Cobrar</button>
-                  <button className="btn btn-danger" onClick={onCancelar}>Cancelar</button>
+                  {puedeEditar && <Link className="btn bg-[#013f7c] text-white" to={`/ordenes/${orden.id}/editar`}>Editar</Link>}
+                  <button className="btn bg-[#013f7c] text-white" onClick={onFinalizar}>Solo finalizar</button>
+                  <button className="btn bg-[#ffd322] text-black" onClick={() => navigate(`/ordenes/${orden.id}/cobro`)}>Finalizar y Cobrar</button>
+                  <button className="btn bg-[#FF0303] text-white" onClick={onCancelar}>Cancelar</button>
                 </>
               )}
               {orden.estado === 'FINALIZADA' && orden.venta?.id && (
-                <Link className="btn" to={`/ventas/${orden.venta.id}`}>Ver Venta</Link>
+                <Link className="btn bg-[#ffd322] text-black" to={`/ventas/${orden.venta.id}`}>Ver Venta</Link>
               )}
             </div>
           }
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-          <div><span className="text-gray-500">Estado:</span> <EstadoPill estado={orden.estado} /></div>
-          <div><span className="text-gray-500">Cliente:</span> <span className="font-medium">{orden.cliente?.nombre || '-'}</span></div>
-          <div><span className="text-gray-500">Vehículo:</span> <span className="font-medium">{orden.vehiculo?.placa || '-'}</span></div>
-          <div><span className="text-gray-500">Creada:</span> <span className="font-medium">{new Date(orden.creadaEn).toLocaleString()}</span></div>
-          <div className="md:col-span-2"><span className="text-gray-500">Observaciones:</span> <span className="font-medium">{orden.observaciones || '-'}</span></div>
+          <div><span className="text-[#838EAD]">Estado:</span> <EstadoPill estado={orden.estado} /></div>
+          <div><span className="text-[#838EAD]">Cliente:</span> <span className="font-medium text-[#5B6672]">{orden.cliente?.nombre || '-'}</span></div>
+          <div><span className="text-[#838EAD]">Vehículo:</span> <span className="font-medium text-[#5B6672]">{orden.vehiculo?.placa || '-'}</span></div>
+          <div><span className="text-[#838EAD]">Creada:</span> <span className="font-medium text-[#5B6672]">{new Date(orden.creadaEn).toLocaleString()}</span></div>
+          <div className="md:col-span-2"><span className="text-[#838EAD]">Observaciones:</span> <span className="font-medium text-[#5B6672]">{orden.observaciones || '-'}</span></div>
         </div>
       </Card>
 
@@ -170,9 +170,9 @@ export function OrdenDetalle() {
       </Card>
 
       <div className="flex items-center justify-end gap-6 text-sm">
-        <div className="text-gray-600">Total productos: <span className="font-medium">Q {Number(orden.totalProductos || 0).toFixed(2)}</span></div>
-        <div className="text-gray-600">Total servicios: <span className="font-medium">Q {Number(orden.totalServicios || 0).toFixed(2)}</span></div>
-        <div className="text-gray-900">Total: <span className="font-semibold">Q {Number(orden.total || 0).toFixed(2)}</span></div>
+        <div className="text-[#838EAD]">Total productos: <span className="font-medium text-[#5B6672]">Q {Number(orden.totalProductos || 0).toFixed(2)}</span></div>
+        <div className="text-[#838EAD]">Total servicios: <span className="font-medium text-[#5B6672]">Q {Number(orden.totalServicios || 0).toFixed(2)}</span></div>
+        <div className="text-[#5B6672]">Total: <span className="font-semibold">Q {Number(orden.total || 0).toFixed(2)}</span></div>
       </div>
     </div>
   )

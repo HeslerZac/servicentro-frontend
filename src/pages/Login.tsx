@@ -37,15 +37,15 @@ export function Login() {
           <CardHeader title="Iniciar sesión" subtitle="Ingresa tus credenciales para continuar" />
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
-              <label className="label">Usuario</label>
-              <input className="input" value={usuario} onChange={(e)=>setUsuario(e.target.value)} required />
+              <label className="label text-[#5B6672]">Usuario</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={usuario} onChange={(e)=>setUsuario(e.target.value)} required />
             </div>
             <div>
-              <label className="label">Contraseña</label>
-              <input className="input" type="password" value={contrasena} onChange={(e)=>setContrasena(e.target.value)} required />
+              <label className="label text-[#5B6672]">Contraseña</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="password" value={contrasena} onChange={(e)=>setContrasena(e.target.value)} required />
             </div>
             <div className="flex items-center gap-3">
-              <button className="btn btn-primary" disabled={loading}>{loading? (<span className="inline-flex items-center gap-2"><Spinner /> Entrando...</span>) :'Entrar'}</button>
+              <button className="btn bg-[#ffd322] text-black" disabled={loading}>{loading? (<span className="inline-flex items-center gap-2"><Spinner /> Entrando...</span>) :'Entrar'}</button>
             </div>
           </form>
         </Card>

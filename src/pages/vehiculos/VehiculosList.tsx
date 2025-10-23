@@ -20,7 +20,7 @@ export function VehiculosList() {
       accessorKey: 'placa',
       header: 'Placa',
       cell: ({ row }) => (
-        <Link to={`/vehiculos/${row.original.id}`} className="text-blue-600 hover:underline">
+        <Link to={`/vehiculos/${row.original.id}`} className="text-[#004c99] hover:underline">
           {row.original.placa}
         </Link>
       ),
@@ -42,15 +42,15 @@ export function VehiculosList() {
     ])
   }
 
-  if (isLoading) return <div>Cargando...</div>
-  if (error) return <div className="text-red-600">{error.message}</div>
+  if (isLoading) return <div className="text-[#5B6672]">Cargando...</div>
+  if (error) return <div className="text-[#FF0303]">{error.message}</div>
 
   return (
     <Card>
       <CardHeader title="Vehículos" actions={
         <div className="flex gap-2">
-          <button className="btn btn-secondary" onClick={handleExport}>Exportar CSV</button>
-          {esAdminOSec && <Link className="btn" to="/vehiculos/nuevo">Nuevo</Link>}
+          <button className="btn bg-[#013f7c] text-white" onClick={handleExport}>Exportar CSV</button>
+          {esAdminOSec && <Link className="btn bg-[#ffd322] text-black" to="/vehiculos/nuevo">Nuevo</Link>}
         </div>
       } />
       <DataTable columns={columns} data={items || []} />

@@ -36,25 +36,25 @@ export function ProveedorForm() {
       <CardHeader title="Nuevo Proveedor" />
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
-          <label className="label">Nombre</label>
-          <input className="input" {...register('nombre')} />
-          {errors.nombre && <p className="text-red-500 text-sm">{errors.nombre.message}</p>}
+          <label className="label text-[#5B6672]">Nombre</label>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('nombre')} />
+          {errors.nombre && <p className="text-[#FF0303] text-sm">{errors.nombre.message}</p>}
         </div>
         <div>
-          <label className="label">NIT</label>
-          <input className="input" {...register('nit')} />
+          <label className="label text-[#5B6672]">NIT</label>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('nit')} />
         </div>
         <div>
-          <label className="label">Teléfono</label>
-          <input className="input" {...register('telefono')} />
+          <label className="label text-[#5B6672]">Teléfono</label>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('telefono')} />
         </div>
         <div>
-          <label className="label">Dirección</label>
-          <input className="input" {...register('direccion')} />
+          <label className="label text-[#5B6672]">Dirección</label>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('direccion')} />
         </div>
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn btn-secondary" onClick={() => navigate('/proveedores')}>Cancelar</button>
-          <button type="submit" className="btn">Guardar</button>
+          <button type="button" className="btn bg-[#013f7c] text-white" onClick={() => navigate('/proveedores')}>Cancelar</button>
+          <button type="submit" className="btn bg-[#ffd322] text-black">Guardar</button>
         </div>
       </form>
     </Card>

@@ -16,8 +16,8 @@ export function Modal({ open, onClose, children, className }: { open: boolean; o
 export function ModalHeader({ title, onClose }: { title: string; onClose: () => void }) {
   return (
     <div className="mb-3 flex items-center justify-between">
-      <h3 className="text-lg font-semibold">{title}</h3>
-      <button className="btn btn-ghost" onClick={onClose}>Cerrar</button>
+      <h3 className="text-lg font-semibold text-[#5B6672]">{title}</h3>
+      <button className="btn text-[#013f7c] hover:bg-gray-100" onClick={onClose}>Cerrar</button>
     </div>
   )
 }

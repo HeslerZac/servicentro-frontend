@@ -40,22 +40,22 @@ export default function BodegaForm({ mode }: { mode: 'create' | 'edit' }) {
         <CardHeader title={`${mode==='create'?'Nueva':'Editar'} bodega`} />
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="label">Código</label>
-            <input className="input" {...register('codigo')} />
-            {errors.codigo && <div className="text-sm text-red-600">{errors.codigo.message}</div>}
+            <label className="label text-[#5B6672]">Código</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('codigo')} />
+            {errors.codigo && <div className="text-sm text-[#FF0303]">{errors.codigo.message}</div>}
           </div>
           <div>
-            <label className="label">Nombre</label>
-            <input className="input" {...register('nombre')} />
-            {errors.nombre && <div className="text-sm text-red-600">{errors.nombre.message}</div>}
+            <label className="label text-[#5B6672]">Nombre</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('nombre')} />
+            {errors.nombre && <div className="text-sm text-[#FF0303]">{errors.nombre.message}</div>}
           </div>
           <div>
-            <label className="label">Ubicación</label>
-            <input className="input" {...register('ubicacion')} />
+            <label className="label text-[#5B6672]">Ubicación</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('ubicacion')} />
           </div>
           <div className="flex gap-2">
-            <button className="btn" disabled={isSubmitting}>Guardar</button>
-            <button className="btn btn-secondary" type="button" onClick={()=>nav('/bodegas')}>Cancelar</button>
+            <button className="btn bg-[#ffd322] text-black" disabled={isSubmitting}>Guardar</button>
+            <button className="btn bg-[#013f7c] text-white" type="button" onClick={()=>nav('/bodegas')}>Cancelar</button>
           </div>
         </form>
       </Card>

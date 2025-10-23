@@ -68,12 +68,12 @@ export default function Ajustes() {
       <Card>
         <CardHeader title="Ajuste de inventario" />
         <div className="flex justify-end">
-          <button type="button" className="btn btn-secondary" onClick={() => setPickerOpen(true)}>Buscar producto</button>
+          <button type="button" className="btn bg-[#013f7c] text-white" onClick={() => setPickerOpen(true)}>Buscar producto</button>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="label">Tipo de Ajuste</label>
-            <select className="input" {...register('tipo')}>
+            <label className="label text-[#5B6672]">Tipo de Ajuste</label>
+            <select className="input bg-[#D9D9D9] text-[#9F9F9F]" {...register('tipo')}>
               <option value="ENTRADA">ENTRADA (Aumentar stock)</option>
               <option value="SALIDA">SALIDA (Disminuir stock)</option>
             </select>
@@ -108,24 +108,24 @@ export default function Ajustes() {
           />
 
           {productoId && bodegaId && (
-            <div className="text-sm text-gray-600">
+            <div className="text-sm text-[#5B6672]">
               Stock actual: <span className="font-semibold">{stockActual}</span>
             </div>
           )}
 
           <div>
-            <label className="label">Cantidad</label>
-            <input className="input" type="number" step="0.01" {...register('cantidad')} />
-            {errors.cantidad && <div className="text-sm text-red-600">{errors.cantidad.message}</div>}
+            <label className="label text-[#5B6672]">Cantidad</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" {...register('cantidad')} />
+            {errors.cantidad && <div className="text-sm text-[#FF0303]">{errors.cantidad.message}</div>}
           </div>
 
           <div>
-            <label className="label">Motivo del ajuste</label>
-            <input className="input" {...register('motivo')} />
+            <label className="label text-[#5B6672]">Motivo del ajuste</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('motivo')} />
           </div>
 
           {bloqueado && (
-            <div className="text-sm text-red-600">
+            <div className="text-sm text-[#FF0303]">
               Bloqueado por período cerrado. No es posible registrar ajustes en este rango.
             </div>
           )}
@@ -133,7 +133,7 @@ export default function Ajustes() {
           <div className="flex gap-2">
             <button
               type="submit"
-              className="btn"
+              className="btn bg-[#ffd322] text-black"
               disabled={isSubmitting || bloqueado}
               title={bloqueado ? 'Bloqueado por período cerrado' : undefined}
             >

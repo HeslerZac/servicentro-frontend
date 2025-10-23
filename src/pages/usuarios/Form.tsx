@@ -63,38 +63,38 @@ export default function UsuarioForm() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {!isEdit && (
               <div>
-                <label className="label">Usuario</label>
-                <input className="input" {...register('nombreUsuario')} />
-                {errors.nombreUsuario && <div className="text-sm text-red-600">{String((errors as any).nombreUsuario?.message)}</div>}
+                <label className="label text-[#5B6672]">Usuario</label>
+                <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('nombreUsuario')} />
+                {errors.nombreUsuario && <div className="text-sm text-[#FF0303]">{String((errors as any).nombreUsuario?.message)}</div>}
               </div>
             )}
             <div>
-              <label className="label">Nombre</label>
-              <input className="input" {...register('nombre')} />
-              {errors.nombre && <div className="text-sm text-red-600">{String((errors as any).nombre?.message)}</div>}
+              <label className="label text-[#5B6672]">Nombre</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('nombre')} />
+              {errors.nombre && <div className="text-sm text-[#FF0303]">{String((errors as any).nombre?.message)}</div>}
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="label">Teléfono</label>
-                <input className="input" {...register('telefono')} />
-                {errors.telefono && <div className="text-sm text-red-600">{String((errors as any).telefono?.message)}</div>}
+                <label className="label text-[#5B6672]">Teléfono</label>
+                <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('telefono')} />
+                {errors.telefono && <div className="text-sm text-[#FF0303]">{String((errors as any).telefono?.message)}</div>}
               </div>
               <div>
-                <label className="label">Dirección</label>
-                <input className="input" {...register('direccion')} />
-                {errors.direccion && <div className="text-sm text-red-600">{String((errors as any).direccion?.message)}</div>}
+                <label className="label text-[#5B6672]">Dirección</label>
+                <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('direccion')} />
+                {errors.direccion && <div className="text-sm text-[#FF0303]">{String((errors as any).direccion?.message)}</div>}
               </div>
             </div>
             {!isEdit && (
               <>
                 <div>
-                  <label className="label">Contraseña</label>
-                  <input className="input" type="password" {...register('contrasena')} />
-                  {errors.contrasena && <div className="text-sm text-red-600">{String((errors as any).contrasena?.message)}</div>}
+                  <label className="label text-[#5B6672]">Contraseña</label>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="password" {...register('contrasena')} />
+                  {errors.contrasena && <div className="text-sm text-[#FF0303]">{String((errors as any).contrasena?.message)}</div>}
                 </div>
                 <div>
-                  <label className="label">Rol</label>
-                  <select className="input" {...register('rol')}>
+                  <label className="label text-[#5B6672]">Rol</label>
+                  <select className="input bg-[#D9D9D9] text-[#9F9F9F]" {...register('rol')}>
                     <option value="ADMINISTRADOR">ADMINISTRADOR</option>
                     <option value="SECRETARIA">SECRETARIA</option>
                     <option value="VENDEDOR">VENDEDOR</option>
@@ -103,8 +103,8 @@ export default function UsuarioForm() {
               </>
             )}
             <div className="flex gap-2">
-              <button className="btn" disabled={isSubmitting}>{isEdit ? 'Guardar' : 'Crear'}</button>
-              <button className="btn btn-secondary" type="button" onClick={()=>nav('/usuarios')}>Cancelar</button>
+              <button className="btn bg-[#ffd322] text-black" disabled={isSubmitting}>{isEdit ? 'Guardar' : 'Crear'}</button>
+              <button className="btn bg-[#013f7c] text-white" type="button" onClick={()=>nav('/usuarios')}>Cancelar</button>
             </div>
           </form>
         </Card>

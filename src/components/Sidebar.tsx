@@ -40,15 +40,15 @@ export function Sidebar() {
   return (
     <aside
       className={clsx(
-        'h-screen border-r bg-white flex flex-col transition-[width] duration-200',
+        'h-screen border-r border-gray-200 bg-white flex flex-col transition-[width] duration-200',
         collapsed ? 'w-14' : 'w-64'
       )}
     >
-      <div className="h-14 border-b flex items-center px-3 gap-2">
-        <button className="rounded p-2 hover:bg-gray-100" aria-label="Alternar menú" onClick={onToggle}>
+      <div className="h-14 border-b border-gray-200 flex items-center px-3 gap-2 bg-white">
+        <button className="rounded p-2 hover:bg-gray-100 text-gray-700" aria-label="Alternar menú" onClick={onToggle}>
           {collapsed ? <Menu size={20} /> : <ChevronsLeft size={20} />}
         </button>
-        {!collapsed && <div className="text-sm font-semibold">Servicentro</div>}
+        {!collapsed && <div className="text-[#013f7c] text-lg font-semibold">Servicentro</div>}
       </div>
 
       <nav className="flex-1 py-3 overflow-y-auto">
@@ -88,7 +88,7 @@ export function Sidebar() {
         <SideLink to="/usuarios" icon={<User size={18} />} label="Usuarios" collapsed={collapsed} disabled={!hasPermission(['ADMINISTRADOR'])} />
       </nav>
 
-      <div className="p-3 text-xs text-gray-500 border-t">{!collapsed && <div>v1.0</div>}</div>
+      <div className="p-3 text-xs text-gray-500 border-t border-gray-200">{!collapsed && <div>v1.0</div>}</div>
     </aside>
   )
 }
@@ -108,8 +108,8 @@ function SideLink({
   disabled?: boolean
   isSubmenu?: boolean
 }) {
-  const base = 'flex items-center gap-3 py-2 text-sm hover:bg-gray-100'
-  const linkClasses = isSubmenu ? 'px-10' : 'px-3'
+  const base = 'flex items-center gap-3 py-2 text-sm rounded-md transition-colors duration-200'
+  const linkClasses = isSubmenu ? 'pl-10 pr-3' : 'px-3'
 
   if (disabled) {
     return (
@@ -124,7 +124,7 @@ function SideLink({
     <NavLink
       to={to}
       className={({ isActive }) =>
-        clsx(base, linkClasses, isActive ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700')
+        clsx(base, linkClasses, isActive ? 'border-l-4 border-[#013f7c] text-[#013f7c] font-medium bg-blue-50' : 'text-gray-700 hover:bg-gray-100')
       }
       end
     >
@@ -153,7 +153,7 @@ function CollapsibleSideLink({
   const isActive = location.pathname.startsWith(basePath)
   const [isOpen, setIsOpen] = useState(isActive)
 
-  const base = 'flex items-center gap-3 px-3 py-2 text-sm'
+  const base = 'flex items-center gap-3 px-3 py-2 text-sm rounded-md transition-colors duration-200'
 
   if (collapsed) {
     return <div className={clsx(base, 'text-gray-700', disabled && 'text-gray-400 cursor-not-allowed')}>
@@ -173,7 +173,7 @@ function CollapsibleSideLink({
   return (
     <div>
       <button
-        className={clsx(base, 'w-full hover:bg-gray-100', isActive ? 'text-blue-700 font-medium' : 'text-gray-700')}
+        className={clsx(base, 'w-full hover:bg-gray-100', isActive ? 'text-[#013f7c] font-medium' : 'text-gray-700')}
         onClick={() => setIsOpen(!isOpen)}
       >
         {icon}

@@ -132,7 +132,7 @@ export function OrdenEditar() {
     }
   }
 
-  if (loading) return <div className="flex items-center gap-2 text-sm text-gray-600"><Spinner /> Cargando...</div>
+  if (loading) return <div className="flex items-center gap-2 text-sm text-[#5B6672]"><Spinner /> Cargando...</div>
 
   return (
     <div className="space-y-4 max-w-4xl">
@@ -141,19 +141,19 @@ export function OrdenEditar() {
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="label">Número</label>
-              <input className="input" value={numero} onChange={(e)=>setNumero(e.target.value)} required />
+              <label className="label text-[#5B6672]">Número</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={numero} onChange={(e)=>setNumero(e.target.value)} required />
             </div>
             <div>
-              <label className="label">Cliente</label>
-              <select className="input" value={clienteId} onChange={(e)=>setClienteId(e.target.value)} required>
+              <label className="label text-[#5B6672]">Cliente</label>
+              <select className="input bg-[#D9D9D9] text-[#9F9F9F]" value={clienteId} onChange={(e)=>setClienteId(e.target.value)} required>
                 <option value="">Seleccione</option>
                 {clientes.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
               </select>
             </div>
             <div>
-              <label className="label">Vehículo</label>
-              <select className="input" value={vehiculoId} onChange={(e)=>setVehiculoId(e.target.value)} disabled={!clienteId}>
+              <label className="label text-[#5B6672]">Vehículo</label>
+              <select className="input bg-[#D9D9D9] text-[#9F9F9F]" value={vehiculoId} onChange={(e)=>setVehiculoId(e.target.value)} disabled={!clienteId}>
                 <option value="">Sin vehículo</option>
                 {vehiculos.map(v => <option key={v.id} value={v.id}>{v.placa} {v.linea? `· ${v.linea}`:''}</option>)}
               </select>
@@ -161,34 +161,34 @@ export function OrdenEditar() {
           </div>
 
           <div>
-            <label className="label">Observaciones</label>
-            <input className="input" value={observaciones} onChange={(e)=>setObservaciones(e.target.value)} />
+            <label className="label text-[#5B6672]">Observaciones</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={observaciones} onChange={(e)=>setObservaciones(e.target.value)} />
           </div>
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold">Productos</h3>
-              <button type="button" className="btn btn-secondary" onClick={onAddLineaProd}>Agregar producto</button>
+              <h3 className="font-semibold text-[#5B6672]">Productos</h3>
+              <button type="button" className="btn bg-[#013f7c] text-white" onClick={onAddLineaProd}>Agregar producto</button>
             </div>
             <div className="space-y-3">
               {lineasProd.map((l, idx) => (
                 <div key={idx} className="grid grid-cols-1 md:grid-cols-6 gap-3">
-                  <select className="input" value={l.productoId || ''} onChange={(e)=>onChangeLineaProd(idx, { productoId: e.target.value })}>
+                  <select className="input bg-[#D9D9D9] text-[#9F9F9F]" value={l.productoId || ''} onChange={(e)=>onChangeLineaProd(idx, { productoId: e.target.value })}>
                     <option value="">Producto</option>
                     {productos.map(p => <option key={p.id} value={p.id}>{p.descripcion}</option>)}
                   </select>
-                  <select className="input" value={l.bodegaId || ''} onChange={(e)=>onChangeLineaProd(idx, { bodegaId: e.target.value })}>
+                  <select className="input bg-[#D9D9D9] text-[#9F9F9F]" value={l.bodegaId || ''} onChange={(e)=>onChangeLineaProd(idx, { bodegaId: e.target.value })}>
                     <option value="">Bodega</option>
                     {bodegas.map(b => <option key={b.id} value={b.id}>{b.codigo} · {b.nombre}</option>)}
                   </select>
-                  <input className="input" type="number" step="0.001" min="0.001" placeholder="Cantidad" value={l.cantidad ?? ''} onChange={(e)=>onChangeLineaProd(idx, { cantidad: e.target.value === '' ? undefined : Number(e.target.value) })} />
-                  <div className="input bg-gray-50 flex items-center">—</div>
-                  <div className="input bg-gray-50 flex items-center justify-between">
-                    <span className="text-gray-500">Subtotal</span>
-                    <span className="font-medium">{l.cantidad ? `Q ${(Number(l.cantidad) * 1).toFixed(2)}` : 'Q 0.00'}</span>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.001" min="0.001" placeholder="Cantidad" value={l.cantidad ?? ''} onChange={(e)=>onChangeLineaProd(idx, { cantidad: e.target.value === '' ? undefined : Number(e.target.value) })} />
+                  <div className="input bg-[#ECF2F8] flex items-center text-[#838EAD]">—</div>
+                  <div className="input bg-[#ECF2F8] flex items-center justify-between">
+                    <span className="text-[#838EAD]">Subtotal</span>
+                    <span className="font-medium text-[#5B6672]">{l.cantidad ? `Q ${(Number(l.cantidad) * 1).toFixed(2)}` : 'Q 0.00'}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button type="button" className="btn btn-ghost" onClick={()=>onRemoveLineaProd(idx)}>Quitar</button>
+                    <button type="button" className="btn text-[#013f7c] hover:bg-gray-100" onClick={()=>onRemoveLineaProd(idx)}>Quitar</button>
                   </div>
                 </div>
               ))}
@@ -197,21 +197,21 @@ export function OrdenEditar() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-semibold">Servicios</h3>
-              <button type="button" className="btn btn-secondary" onClick={onAddLineaServ}>Agregar servicio</button>
+              <h3 className="font-semibold text-[#5B6672]">Servicios</h3>
+              <button type="button" className="btn bg-[#013f7c] text-white" onClick={onAddLineaServ}>Agregar servicio</button>
             </div>
             <div className="space-y-3">
               {lineasServ.map((l, idx) => (
                 <div key={idx} className="grid grid-cols-1 md:grid-cols-5 gap-3">
-                  <input className="input" placeholder="Descripción" value={l.descripcion || ''} onChange={(e)=>onChangeLineaServ(idx, { descripcion: e.target.value })} />
-                  <input className="input" type="number" step="0.01" placeholder="Costo" value={l.costo ?? ''} onChange={(e)=>onChangeLineaServ(idx, { costo: e.target.value === '' ? undefined : Number(e.target.value) })} />
-                  <input className="input" type="number" step="0.01" placeholder="Precio" value={l.precio ?? ''} onChange={(e)=>onChangeLineaServ(idx, { precio: e.target.value === '' ? undefined : Number(e.target.value) })} />
-                  <div className="input bg-gray-50 flex items-center justify-between">
-                    <span className="text-gray-500">Subtotal</span>
-                    <span className="font-medium">Q {Number(l.precio || 0).toFixed(2)}</span>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" placeholder="Descripción" value={l.descripcion || ''} onChange={(e)=>onChangeLineaServ(idx, { descripcion: e.target.value })} />
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" placeholder="Costo" value={l.costo ?? ''} onChange={(e)=>onChangeLineaServ(idx, { costo: e.target.value === '' ? undefined : Number(e.target.value) })} />
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" placeholder="Precio" value={l.precio ?? ''} onChange={(e)=>onChangeLineaServ(idx, { precio: e.target.value === '' ? undefined : Number(e.target.value) })} />
+                  <div className="input bg-[#ECF2F8] flex items-center justify-between">
+                    <span className="text-[#838EAD]">Subtotal</span>
+                    <span className="font-medium text-[#5B6672]">Q {Number(l.precio || 0).toFixed(2)}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button type="button" className="btn btn-ghost" onClick={()=>onRemoveLineaServ(idx)}>Quitar</button>
+                    <button type="button" className="btn text-[#013f7c] hover:bg-gray-100" onClick={()=>onRemoveLineaServ(idx)}>Quitar</button>
                   </div>
                 </div>
               ))}
@@ -219,8 +219,8 @@ export function OrdenEditar() {
           </div>
 
           <div className="flex gap-2">
-            <button className="btn btn-primary" type="submit">Guardar cambios</button>
-            <button className="btn btn-secondary" type="button" onClick={()=>nav(`/ordenes/${id}`)}>Cancelar</button>
+            <button className="btn bg-[#ffd322] text-black" type="submit">Guardar cambios</button>
+            <button className="btn bg-[#013f7c] text-white" type="button" onClick={()=>nav(`/ordenes/${id}`)}>Cancelar</button>
           </div>
         </form>
       </Card>

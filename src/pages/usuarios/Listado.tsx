@@ -52,8 +52,8 @@ function UsuariosAdmin() {
       id: 'acciones',
       cell: ({ row }) => (
         <div className="flex gap-2">
-          <button className="btn btn-secondary" onClick={() => onRol(row.original)}>Cambiar rol</button>
-          <button className="btn btn-danger" onClick={() => onEstado(row.original)}>Desactivar</button>
+          <button className="btn bg-[#013f7c] text-white" onClick={() => onRol(row.original)}>Cambiar rol</button>
+          <button className="btn bg-[#FF0303] text-white" onClick={() => onEstado(row.original)}>Desactivar</button>
         </div>
       ),
     },
@@ -61,7 +61,7 @@ function UsuariosAdmin() {
 
   return (
     <Card>
-      <CardHeader title={`Usuarios (${items.length})`} actions={<div className="flex items-center gap-3"><Link className="btn" to="/usuarios/nuevo">Nuevo</Link><label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={mostrarDesactivados} onChange={(e) => setMostrarDesactivados(e.target.checked)} /> Mostrar desactivados</label></div>} />
+      <CardHeader title={`Usuarios (${items.length})`} actions={<div className="flex items-center gap-3"><Link className="btn bg-[#ffd322] text-black" to="/usuarios/nuevo">Nuevo</Link><label className="inline-flex items-center gap-2 text-sm text-[#5B6672]"><input type="checkbox" checked={mostrarDesactivados} onChange={(e) => setMostrarDesactivados(e.target.checked)} /> Mostrar desactivados</label></div>} />
       <DataTable columns={columns} data={items} />
     </Card>
   )

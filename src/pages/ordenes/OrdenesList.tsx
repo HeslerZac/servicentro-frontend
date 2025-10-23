@@ -80,13 +80,13 @@ export function OrdenesList() {
           const puede = usuario?.rol === 'ADMINISTRADOR' || usuario?.rol === 'SECRETARIA'
           return (
             <div className="flex items-center justify-end gap-2">
-              <Link to={`/ordenes/${o.id}`} className="text-blue-600 hover:underline">
+              <Link to={`/ordenes/${o.id}`} className="text-[#004c99] hover:underline">
                 Ver
               </Link>
               {puede && o.estado === 'EN_CURSO' && (
                 <>
                   <button
-                    className="btn btn-secondary"
+                    className="btn bg-[#013f7c] text-white"
                     disabled={isFetching}
                     onClick={async () => {
                       if (!confirm('¿Finalizar esta orden (sin cobrar)?')) return
@@ -101,11 +101,11 @@ export function OrdenesList() {
                   >
                     Finalizar
                   </button>
-                  <Link className="btn" to={`/ordenes/${o.id}/cobro`}>
+                  <Link className="btn bg-[#ffd322] text-black" to={`/ordenes/${o.id}/cobro`}>
                     Cobrar
                   </Link>
                   <button
-                    className="btn"
+                    className="btn bg-[#FF0303] text-white"
                     disabled={isFetching}
                     onClick={async () => {
                       if (!confirm('¿Cancelar la orden?')) return
@@ -132,7 +132,7 @@ export function OrdenesList() {
 
   return (
     <Card>
-      <CardHeader title="Órdenes de Servicio" actions={<Link to="/ordenes/nueva" className="btn">Nueva Orden</Link>} />
+      <CardHeader title="Órdenes de Servicio" actions={<Link to="/ordenes/nueva" className="btn bg-[#ffd322] text-black">Nueva Orden</Link>} />
       <div className="flex flex-wrap items-end gap-3 mb-4">
         <div className="flex gap-2">
           {ESTADOS.map((e) => {
@@ -141,7 +141,7 @@ export function OrdenesList() {
               <button
                 key={e}
                 onClick={() => setParam('estado', e)}
-                className={`px-3 py-1 rounded-full text-sm border ${active ? 'bg-black text-white' : 'bg-white'}`}
+                className={`px-3 py-1 rounded-full text-sm border ${active ? 'bg-[#013f7c] text-white' : 'bg-white text-[#5B6672] border-[#D9D9D9]'}`}
               >
                 {e.replace('_', ' ')}
               </button>
@@ -149,14 +149,16 @@ export function OrdenesList() {
           })}
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-sm">Desde</label>
-          <input type="date" value={desde} onChange={(e) => setParam('desde', e.target.value)} className="border rounded px-2 py-1 text-sm" />
-          <label className="text-sm">Hasta</label>
-          <input type="date" value={hasta} onChange={(e) => setParam('hasta', e.target.value)} className="border rounded px-2 py-1 text-sm" />
+          <label className="text-sm text-[#5B6672]">Desde</label>
+          <input type="date" value={desde} onChange={(e) => setParam('desde', e.target.value)} className="border rounded px-2 py-1 text-sm bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" />
+          <label className="text-sm text-[#5B6672]">Hasta</label>
+          <input type="date" value={hasta} onChange={(e) => setParam('hasta', e.target.value)} className="border rounded px-2 py-1 text-sm bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" />
         </div>
       </div>
-      <DataTable columns={columns} data={data} />
-    </Card>
-  )
-}
+            <DataTable columns={columns} data={data} />
+          </Card>
+        )
+      }
+      
+
 

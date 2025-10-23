@@ -107,8 +107,8 @@ export function Cobro() {
     } finally { setLoading(false) }
   }
 
-  if (loading) return <div className="flex items-center gap-2 text-sm text-gray-600"><Spinner /> Cargando...</div>
-  if (!orden) return <div>No encontrada</div>
+  if (loading) return <div className="flex items-center gap-2 text-sm text-[#5B6672]"><Spinner /> Cargando...</div>
+  if (!orden) return <div className="text-[#5B6672]">No encontrada</div>
 
   // Si ya existe venta, atajos a venta/recibo
   if (orden.venta?.id) {
@@ -116,11 +116,11 @@ export function Cobro() {
       <div className="max-w-2xl">
         <Card>
           <CardHeader title={`Orden ${orden.numero}`} />
-          <div className="p-4 text-sm text-gray-700">Esta orden ya está cobrada.</div>
+          <div className="p-4 text-sm text-[#5B6672]">Esta orden ya está cobrada.</div>
           <div className="p-4 flex gap-2">
-            <button className="btn" onClick={()=>nav(`/ventas/${orden.venta!.id}`)}>Ver venta</button>
-            <button className="btn btn-secondary" onClick={()=>nav(`/ventas/${orden.venta!.id}/recibo`)}>Imprimir comprobante</button>
-            <button className="btn btn-secondary" onClick={()=>nav(`/ordenes/${orden.id}`)}>Volver</button>
+            <button className="btn bg-[#ffd322] text-black" onClick={()=>nav(`/ventas/${orden.venta!.id}`)}>Ver venta</button>
+            <button className="btn bg-[#013f7c] text-white" onClick={()=>nav(`/ventas/${orden.venta!.id}/recibo`)}>Imprimir comprobante</button>
+            <button className="btn bg-[#013f7c] text-white" onClick={()=>nav(`/ordenes/${orden.id}`)}>Volver</button>
           </div>
         </Card>
       </div>
@@ -135,20 +135,20 @@ export function Cobro() {
         <Card>
           <CardHeader title={`Caja cerrada`} />
           <div className="p-4 space-y-3">
-            <div className="text-sm text-gray-700">Para cobrar la orden {orden.numero}, primero abre la caja.</div>
+            <div className="text-sm text-[#5B6672]">Para cobrar la orden {orden.numero}, primero abre la caja.</div>
             <div>
-              <label className="label">Saldo inicial (efectivo)</label>
-              <input className="input" type="number" step="0.01" value={saldoInicialCaja} onChange={(e)=>setSaldoInicialCaja(e.target.value)} />
+              <label className="label text-[#5B6672]">Saldo inicial (efectivo)</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" value={saldoInicialCaja} onChange={(e)=>setSaldoInicialCaja(e.target.value)} />
             </div>
             <div className="flex gap-2">
-              <button className="btn" onClick={async()=>{
+              <button className="btn bg-[#ffd322] text-black" onClick={async()=>{
                 try {
                   await abrir.mutateAsync({ saldoInicialEfectivo: (Number(saldoInicialCaja||0)).toFixed(2) })
                   toast.success('Caja abierta')
                   sesionQuery.refetch()
                 } catch(e:any){ toast.error(e?.response?.data?.message || 'No se pudo abrir caja') }
               }}>Abrir caja</button>
-              <button className="btn btn-secondary" onClick={()=>window.history.back()}>Cancelar</button>
+              <button className="btn bg-[#013f7c] text-white" onClick={()=>window.history.back()}>Cancelar</button>
             </div>
           </div>
         </Card>
@@ -163,69 +163,69 @@ export function Cobro() {
         <form className="space-y-4" onSubmit={onCobrar}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="label">Método de pago</label>
-              <select className="input" value={metodo} onChange={(e)=>setMetodo(e.target.value)}>
+              <label className="label text-[#5B6672]">Método de pago</label>
+              <select className="input bg-[#D9D9D9] text-[#9F9F9F]" value={metodo} onChange={(e)=>setMetodo(e.target.value)}>
                 <option>EFECTIVO</option>
                 <option>TARJETA</option>
                 <option>TRANSFERENCIA</option>
               </select>
             </div>
             <div>
-              <label className="label">Monto recibido (solo efectivo)</label>
-              <input className="input" type="number" step="0.01" value={recibido} onChange={(e)=>setRecibido(e.target.value === '' ? '' : Number(e.target.value))} placeholder="Opcional" />
+              <label className="label text-[#5B6672]">Monto recibido (solo efectivo)</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" value={recibido} onChange={(e)=>setRecibido(e.target.value === '' ? '' : Number(e.target.value))} placeholder="Opcional" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-            <div className="card">
-              <div className="text-gray-500">Productos</div>
-              <div className="text-lg font-semibold">Q {Number(orden.totalProductos || 0).toFixed(2)}</div>
+            <div className="card bg-white">
+              <div className="text-[#838EAD]">Productos</div>
+              <div className="text-lg font-semibold text-[#5B6672]">Q {Number(orden.totalProductos || 0).toFixed(2)}</div>
             </div>
-            <div className="card">
-              <div className="text-gray-500">Servicios</div>
-              <div className="text-lg font-semibold">Q {Number(orden.totalServicios || 0).toFixed(2)}</div>
+            <div className="card bg-white">
+              <div className="text-[#838EAD]">Servicios</div>
+              <div className="text-lg font-semibold text-[#5B6672]">Q {Number(orden.totalServicios || 0).toFixed(2)}</div>
             </div>
-            <div className="card">
-              <div className="text-gray-500">Total</div>
-              <div className="text-lg font-semibold">Q {total.toFixed(2)}</div>
-              {typeof recibido === 'number' && <div className="text-xs text-gray-600 mt-1">Cambio: Q {cambio.toFixed(2)}</div>}
+            <div className="card bg-white">
+              <div className="text-[#838EAD]">Total</div>
+              <div className="text-lg font-semibold text-[#5B6672]">Q {total.toFixed(2)}</div>
+              {typeof recibido === 'number' && <div className="text-xs text-[#838EAD] mt-1">Cambio: Q {cambio.toFixed(2)}</div>}
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="inline-flex items-center gap-2 text-sm">
+            <label className="inline-flex items-center gap-2 text-sm text-[#5B6672]">
               <input type="checkbox" checked={emitirFactura} onChange={(e)=>setEmitirFactura(e.target.checked)} />
               Emitir factura al finalizar
             </label>
             {emitirFactura && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label className="label">Número de factura</label>
-                  <input className="input" value={facturacion.numero} onChange={(e)=>setFacturacion(s=>({ ...s, numero: e.target.value }))} placeholder="Auto si vacío" />
+                  <label className="label text-[#5B6672]">Número de factura</label>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={facturacion.numero} onChange={(e)=>setFacturacion(s=>({ ...s, numero: e.target.value }))} placeholder="Auto si vacío" />
                 </div>
                 <div>
-                  <label className="label">Forma de pago</label>
-                  <input className="input" value={facturacion.formaPago} onChange={(e)=>setFacturacion(s=>({ ...s, formaPago: e.target.value }))} placeholder={metodo} />
+                  <label className="label text-[#5B6672]">Forma de pago</label>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={facturacion.formaPago} onChange={(e)=>setFacturacion(s=>({ ...s, formaPago: e.target.value }))} placeholder={metodo} />
                 </div>
                 <div>
-                  <label className="label">Razón Social</label>
-                  <input className="input" value={facturacion.razonSocial} onChange={(e)=>setFacturacion(s=>({ ...s, razonSocial: e.target.value }))} />
+                  <label className="label text-[#5B6672]">Razón Social</label>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={facturacion.razonSocial} onChange={(e)=>setFacturacion(s=>({ ...s, razonSocial: e.target.value }))} />
                 </div>
                 <div>
-                  <label className="label">NIT</label>
-                  <input className="input" value={facturacion.nit} onChange={(e)=>setFacturacion(s=>({ ...s, nit: e.target.value }))} />
+                  <label className="label text-[#5B6672]">NIT</label>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={facturacion.nit} onChange={(e)=>setFacturacion(s=>({ ...s, nit: e.target.value }))} />
                 </div>
                 <div className="md:col-span-2">
-                  <label className="label">Dirección</label>
-                  <input className="input" value={facturacion.direccion} onChange={(e)=>setFacturacion(s=>({ ...s, direccion: e.target.value }))} />
+                  <label className="label text-[#5B6672]">Dirección</label>
+                  <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={facturacion.direccion} onChange={(e)=>setFacturacion(s=>({ ...s, direccion: e.target.value }))} />
                 </div>
               </div>
             )}
           </div>
 
           <div className="flex gap-2">
-            <button className="btn" type="submit">Cobrar</button>
-            <button className="btn btn-secondary" type="button" onClick={()=>nav(`/ordenes/${orden.id}`)}>Cancelar</button>
+            <button className="btn bg-[#ffd322] text-black" type="submit">Cobrar</button>
+            <button className="btn bg-[#013f7c] text-white" type="button" onClick={()=>nav(`/ordenes/${orden.id}`)}>Cancelar</button>
           </div>
         </form>
       </Card>

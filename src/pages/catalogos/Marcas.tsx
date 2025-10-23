@@ -23,8 +23,8 @@ export default function Marcas() {
       <Card>
         <CardHeader title="Nueva Marca" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <input className="input" placeholder="Nombre" value={nombre} onChange={(e)=>setNombre(e.target.value)} />
-          <button className="btn" onClick={crear}>Crear</button>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" placeholder="Nombre" value={nombre} onChange={(e)=>setNombre(e.target.value)} />
+          <button className="btn bg-[#ffd322] text-black" onClick={crear}>Crear</button>
         </div>
       </Card>
       <Card>
@@ -38,13 +38,13 @@ export default function Marcas() {
             {(q.data||[]).map((m:any)=>(
               <Tr key={m.id}>
                 <Td>{m.nombre}</Td>
-                <Td><button className="btn btn-secondary" onClick={()=>renombrar(m)}>Renombrar</button></Td>
+                <Td><button className="btn bg-[#013f7c] text-white" onClick={()=>renombrar(m)}>Renombrar</button></Td>
               </Tr>
             ))}
           </TBody>
         </Table>
       </Card>
-      <div className="text-sm"><label className="inline-flex items-center gap-2"><input type="checkbox" checked={mostrarDesactivadas} onChange={(e)=>setMostrarDesactivadas(e.target.checked)} /> Mostrar desactivadas</label></div>
+      <div className="text-sm text-[#5B6672]"><label className="inline-flex items-center gap-2"><input type="checkbox" checked={mostrarDesactivadas} onChange={(e)=>setMostrarDesactivadas(e.target.checked)} /> Mostrar desactivadas</label></div>
     </div>
   )
 }

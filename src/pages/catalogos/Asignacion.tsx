@@ -28,26 +28,26 @@ export default function Asignacion() {
       <CardHeader title="Asignación Categoria ↔ Marcas" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="label">Categoría</label>
-          <select className="input" value={catId} onChange={(e)=>{ setCatId(e.target.value); setMarcaSet(new Set(selected)) }}>
+          <label className="label text-[#5B6672]">Categoría</label>
+          <select className="input bg-[#D9D9D9] text-[#9F9F9F]" value={catId} onChange={(e)=>{ setCatId(e.target.value); setMarcaSet(new Set(selected)) }}>
             <option value="">Seleccione</option>
             {(categorias().data||[]).map((c:any)=>(<option key={c.id} value={c.id}>{c.nombre}</option>))}
           </select>
         </div>
         <div>
-          <div className="label">Marcas</div>
+          <div className="label text-[#5B6672]">Marcas</div>
           <div className="grid grid-cols-2 gap-2">
             {(marcas().data||[]).map((m:any)=>{
               const checked = marcaSet.size ? marcaSet.has(m.id) : selected.includes(m.id)
               return (
-                <label key={m.id} className="inline-flex items-center gap-2 text-sm">
+                <label key={m.id} className="inline-flex items-center gap-2 text-sm text-[#5B6672]">
                   <input type="checkbox" checked={checked} onChange={(e)=>toggle(m.id, e.target.checked)} />
                   {m.nombre}
                 </label>
               )
             })}
           </div>
-          {catId && <div className="mt-3"><button className="btn" onClick={save}>Guardar</button></div>}
+          {catId && <div className="mt-3"><button className="btn bg-[#ffd322] text-black" onClick={save}>Guardar</button></div>}
         </div>
       </div>
     </Card>

@@ -18,8 +18,8 @@ export default function VentaDetalle() {
   const nav = useNavigate()
   const [open, setOpen] = useState(false)
 
-  if (isLoading) return <div>Cargando...</div>
-  if (!venta) return <div>Venta no encontrada</div>
+  if (isLoading) return <div className="text-[#5B6672]">Cargando...</div>
+  if (!venta) return <div className="text-[#5B6672]">Venta no encontrada</div>
 
   return (
     <div className="space-y-4">
@@ -28,15 +28,15 @@ export default function VentaDetalle() {
           title={`Venta ${venta.numero}`}
           actions={
             <div className="flex gap-2">
-              <button className="btn" onClick={() => setOpen(true)}>Emitir factura</button>
-              <button className="btn btn-secondary" onClick={() => nav(`/ventas/${venta.id}/recibo`)}>Imprimir comprobante</button>
+              <button className="btn bg-[#ffd322] text-black" onClick={() => setOpen(true)}>Emitir factura</button>
+              <button className="btn bg-[#013f7c] text-white" onClick={() => nav(`/ventas/${venta.id}/recibo`)}>Imprimir comprobante</button>
             </div>
           }
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-          <div><span className="text-gray-500">Estado:</span> <EstadoPill estado={venta.estado} /></div>
-          <div><span className="text-gray-500">Fecha:</span> {new Date(venta.creadaEn).toLocaleString()}</div>
-          <div><span className="text-gray-500">Cliente:</span> {venta.cliente?.nombre || '-'}</div>
+          <div><span className="text-[#838EAD]">Estado:</span> <EstadoPill estado={venta.estado} /></div>
+          <div><span className="text-[#838EAD]">Fecha:</span> <span className="text-[#5B6672]">{new Date(venta.creadaEn).toLocaleString()}</span></div>
+          <div><span className="text-[#838EAD]">Cliente:</span> <span className="text-[#5B6672]">{venta.cliente?.nombre || '-'}</span></div>
         </div>
       </Card>
       <Card>
@@ -60,10 +60,10 @@ export default function VentaDetalle() {
           </TBody>
         </Table>
         <div className="flex flex-col items-end mt-4 space-y-1 text-sm">
-          <div className="w-64 flex justify-between"><span className="text-gray-500">Subtotal:</span> <span>{formatQ(venta.subtotal)}</span></div>
-          <div className="w-64 flex justify-between"><span className="text-gray-500">Descuento:</span> <span>{formatQ(venta.descuento)}</span></div>
-          <div className="w-64 flex justify-between"><span className="text-gray-500">Impuestos:</span> <span>{formatQ(venta.impuestos)}</span></div>
-          <div className="w-64 flex justify-between font-semibold"><span >Total:</span> <span>{formatQ(venta.total)}</span></div>
+          <div className="w-64 flex justify-between"><span className="text-[#838EAD]">Subtotal:</span> <span className="text-[#5B6672]">{formatQ(venta.subtotal)}</span></div>
+          <div className="w-64 flex justify-between"><span className="text-[#838EAD]">Descuento:</span> <span className="text-[#5B6672]">{formatQ(venta.descuento)}</span></div>
+          <div className="w-64 flex justify-between"><span className="text-[#838EAD]">Impuestos:</span> <span className="text-[#5B6672]">{formatQ(venta.impuestos)}</span></div>
+          <div className="w-64 flex justify-between font-semibold text-[#5B6672]"><span >Total:</span> <span>{formatQ(venta.total)}</span></div>
         </div>
       </Card>
       <ModalEmitir open={open} onClose={() => setOpen(false)} defaults={{ razonSocial: venta.cliente?.nombre || '', nit: (venta.cliente as any)?.nit || 'CF', direccion: (venta.cliente as any)?.direccion || '' }} onSubmit={async (data) => {
@@ -77,3 +77,4 @@ export default function VentaDetalle() {
     </div>
   )
 }
+

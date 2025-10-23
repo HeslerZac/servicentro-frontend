@@ -91,7 +91,7 @@ export function ProductoForm({ mode }: { mode: 'create' | 'edit' }) {
     }
   };
 
-  if (isLoadingProducto) return <div className="flex items-center gap-2 text-sm text-gray-600"><Spinner /> Cargando...</div>;
+  if (isLoadingProducto) return <div className="flex items-center gap-2 text-sm text-[#5B6672]"><Spinner /> Cargando...</div>;
 
   return (
     <div className="max-w-2xl">
@@ -99,14 +99,14 @@ export function ProductoForm({ mode }: { mode: 'create' | 'edit' }) {
         <CardHeader title={`${mode === 'create' ? 'Nuevo' : 'Editar'} producto`} />
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="label">Código</label>
-            <input className="input" {...register('codigo')} disabled={mode === 'edit'} />
-            {errors.codigo && <p className="text-red-500 text-sm">{errors.codigo.message}</p>}
+            <label className="label text-[#5B6672]">Código</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('codigo')} disabled={mode === 'edit'} />
+            {errors.codigo && <p className="text-[#FF0303] text-sm">{errors.codigo.message}</p>}
           </div>
           <div>
-            <label className="label">Descripción</label>
-            <input className="input" {...register('descripcion')} />
-            {errors.descripcion && <p className="text-red-500 text-sm">{errors.descripcion.message}</p>}
+            <label className="label text-[#5B6672]">Descripción</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('descripcion')} />
+            {errors.descripcion && <p className="text-[#FF0303] text-sm">{errors.descripcion.message}</p>}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Combobox<any>
@@ -129,9 +129,9 @@ export function ProductoForm({ mode }: { mode: 'create' | 'edit' }) {
             />
           </div>
           <div>
-            <label className="label">Medida</label>
-            <input className="input" {...register('medida')} />
-            {errors.medida && <p className="text-red-500 text-sm">{errors.medida.message}</p>}
+            <label className="label text-[#5B6672]">Medida</label>
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('medida')} />
+            {errors.medida && <p className="text-[#FF0303] text-sm">{errors.medida.message}</p>}
           </div>
                     {mode === 'create' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -145,36 +145,36 @@ export function ProductoForm({ mode }: { mode: 'create' | 'edit' }) {
                 error={(errors as any)?.bodegaId?.message}
               />
               <div>
-                <label className="label">Stock inicial</label>
-                <input className="input" type="number" step="0.001" {...register('stockInicial', { valueAsNumber: true })} />
-                {(errors as any)?.stockInicial && <p className="text-red-500 text-sm">{(errors as any).stockInicial.message}</p>}
+                <label className="label text-[#5B6672]">Stock inicial</label>
+                <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.001" {...register('stockInicial', { valueAsNumber: true })} />
+                {(errors as any)?.stockInicial && <p className="text-[#FF0303] text-sm">{(errors as any).stockInicial.message}</p>}
               </div>
             </div>
           )}<div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-              <label className="label">Costo</label>
-              <input className="input" type="number" step="0.01" {...register('costo', { valueAsNumber: true })} />
-              {errors.costo && <p className="text-red-500 text-sm">{errors.costo.message}</p>}
+              <label className="label text-[#5B6672]">Costo</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" {...register('costo', { valueAsNumber: true })} />
+              {errors.costo && <p className="text-[#FF0303] text-sm">{errors.costo.message}</p>}
             </div>
             <div>
-              <label className="label">Precio A</label>
-              <input className="input" type="number" step="0.01" {...register('precioA', { valueAsNumber: true })} disabled={!esAdmin} />
-              {errors.precioA && <p className="text-red-500 text-sm">{errors.precioA.message}</p>}
+              <label className="label text-[#5B6672]">Precio A</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" {...register('precioA', { valueAsNumber: true })} disabled={!esAdmin} />
+              {errors.precioA && <p className="text-[#FF0303] text-sm">{errors.precioA.message}</p>}
             </div>
             <div>
-              <label className="label">Precio B</label>
-              <input className="input" type="number" step="0.01" {...register('precioB', { valueAsNumber: true })} disabled={!esAdmin} />
-              {errors.precioB && <p className="text-red-500 text-sm">{errors.precioB.message}</p>}
+              <label className="label text-[#5B6672]">Precio B</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" {...register('precioB', { valueAsNumber: true })} disabled={!esAdmin} />
+              {errors.precioB && <p className="text-[#FF0303] text-sm">{errors.precioB.message}</p>}
             </div>
             <div>
-              <label className="label">Precio Mayorista</label>
-              <input className="input" type="number" step="0.01" {...register('precioMayorista', { valueAsNumber: true })} disabled={!esAdmin} />
-              {errors.precioMayorista && <p className="text-red-500 text-sm">{errors.precioMayorista.message}</p>}
+              <label className="label text-[#5B6672]">Precio Mayorista</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="number" step="0.01" {...register('precioMayorista', { valueAsNumber: true })} disabled={!esAdmin} />
+              {errors.precioMayorista && <p className="text-[#FF0303] text-sm">{errors.precioMayorista.message}</p>}
             </div>
           </div>
           <div className="flex gap-2">
-            <button className="btn" type="submit" disabled={isSubmitting}>Guardar</button>
-            <button className="btn btn-secondary" type="button" onClick={() => nav('/productos')}>Cancelar</button>
+            <button className="btn bg-[#ffd322] text-black" type="submit" disabled={isSubmitting}>Guardar</button>
+            <button className="btn bg-[#013f7c] text-white" type="button" onClick={() => nav('/productos')}>Cancelar</button>
           </div>
         </form>
       </Card>

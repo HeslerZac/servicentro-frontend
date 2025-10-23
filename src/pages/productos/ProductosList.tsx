@@ -88,13 +88,14 @@ export function ProductosList() {
     }
   ], [esAdmin, stockPorProducto])
 
-  if (isLoading) return <div>Cargando...</div>
-  if (error) return <div className="text-red-600">{error.message}</div>
+  if (isLoading) return <div className="text-[#5B6672]">Cargando...</div>
+  if (error) return <div className="text-[#FF0303]">{error.message}</div>
 
   return (
     <Card>
-      <CardHeader title="Productos" actions={esAdmin ? <Link className="btn" to="/productos/nuevo">Nuevo</Link> : null} />
+      <CardHeader title="Productos" actions={esAdmin ? <Link className="btn bg-[#ffd322] text-black" to="/productos/nuevo">Nuevo</Link> : null} />
       <DataTable columns={columns} data={items || []} />
     </Card>
   )
 }
+

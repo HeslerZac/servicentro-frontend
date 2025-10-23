@@ -39,22 +39,22 @@ export function QuickCreateVehiculoModal({ open, onClose, clienteId, onCreated }
       <ModalHeader title="Crear vehículo" onClose={onClose} />
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         <div>
-          <label className="label">Cliente</label>
-          <input className="input" value={clienteId} readOnly {...register('clienteId')} />
-          {errors.clienteId && <p className="text-sm text-red-600">{errors.clienteId.message}</p>}
+          <label className="label text-[#5B6672]">Cliente</label>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={clienteId} readOnly {...register('clienteId')} />
+          {errors.clienteId && <p className="text-sm text-[#FF0303]">{errors.clienteId.message}</p>}
         </div>
         <div>
-          <label className="label">Placa</label>
-          <input className="input" {...register('placa')} />
-          {errors.placa && <p className="text-sm text-red-600">{errors.placa.message}</p>}
+          <label className="label text-[#5B6672]">Placa</label>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('placa')} />
+          {errors.placa && <p className="text-sm text-[#FF0303]">{errors.placa.message}</p>}
         </div>
         <div>
-          <label className="label">Línea/Modelo</label>
-          <input className="input" {...register('linea')} />
+          <label className="label text-[#5B6672]">Línea/Modelo</label>
+          <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" {...register('linea')} />
         </div>
         <div className="flex justify-end gap-2">
-          <button type="button" className="btn btn-secondary" onClick={onClose}>Cancelar</button>
-          <button type="submit" className="btn" disabled={isSubmitting}>Crear</button>
+          <button type="button" className="btn bg-[#013f7c] text-white" onClick={onClose}>Cancelar</button>
+          <button type="submit" className="btn bg-[#ffd322] text-black" disabled={isSubmitting}>Crear</button>
         </div>
       </form>
     </Modal>

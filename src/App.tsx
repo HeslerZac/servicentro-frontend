@@ -108,7 +108,7 @@ export function App() {
                 <Route path="/usuarios/nuevo" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuarioForm /></RequireAuth>} />
                 <Route path="/usuarios/:id" element={<RequireAuth roles={["ADMINISTRADOR"]}><UsuarioForm /></RequireAuth>} />
                 <Route path="/proveedores" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProveedoresList /></RequireAuth>} />
-                <Route path="/proveedores/nuevo" element={<RequireAuth roles={["ADMINISTRACLErsionADORES"]}><ProveedorForm /></RequireAuth>} />
+                <Route path="/proveedores/nuevo" element={<RequireAuth roles={["ADMINISTRADOR"]}><ProveedorForm /></RequireAuth>} />
                 <Route path="/compras/nueva" element={<RequireAuth roles={["ADMINISTRADOR"]}><RegistroCompra /></RequireAuth>} />
 
                 <Route path="/perfil" element={<Perfil />} />

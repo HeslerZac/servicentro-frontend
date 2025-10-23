@@ -24,10 +24,10 @@ export function Layout() {
             {isAuthenticated ? (
               <>
                 <span className="text-sm text-gray-600">{(usuario as any)?.nombre || usuario?.nombreUsuario} ({usuario?.rol})</span>
-                <button className="btn btn-secondary" onClick={logout}>Salir</button>
+                <button className="btn bg-[#013f7c] text-white" onClick={logout}>Salir</button>
               </>
             ) : (
-              <NavLink to="/login" className="btn">Entrar</NavLink>
+              <NavLink to="/login" className="btn bg-[#ffd322] text-black">Entrar</NavLink>
             )}
           </div>
         </div>

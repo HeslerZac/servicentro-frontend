@@ -36,23 +36,23 @@ export function Register() {
           <CardHeader title="Registrar usuario" subtitle="Solo para administradores" />
           <form onSubmit={onSubmit} className="space-y-4">
             <div>
-              <label className="label">Nombre de usuario</label>
-              <input className="input" value={nombreUsuario} onChange={(e)=>setNombreUsuario(e.target.value)} required />
+              <label className="label text-[#5B6672]">Nombre de usuario</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" value={nombreUsuario} onChange={(e)=>setNombreUsuario(e.target.value)} required />
             </div>
             <div>
-              <label className="label">Contraseña</label>
-              <input className="input" type="password" value={contrasena} onChange={(e)=>setContrasena(e.target.value)} required />
+              <label className="label text-[#5B6672]">Contraseña</label>
+              <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="password" value={contrasena} onChange={(e)=>setContrasena(e.target.value)} required />
             </div>
             <div>
-              <label className="label">Rol</label>
-              <select className="input" value={rol} onChange={(e)=>setRol(e.target.value as RolUsuario)}>
+              <label className="label text-[#5B6672]">Rol</label>
+              <select className="input bg-[#D9D9D9] text-[#9F9F9F]" value={rol} onChange={(e)=>setRol(e.target.value as RolUsuario)}>
                 <option value="ADMINISTRADOR">ADMINISTRADOR</option>
                 <option value="SECRETARIA">SECRETARIA</option>
                 <option value="VENDEDOR">VENDEDOR</option>
               </select>
             </div>
             <div>
-              <button className="btn btn-primary" disabled={loading}>{loading? (<span className="inline-flex items-center gap-2"><Spinner /> Guardando...</span>) :'Crear'}</button>
+              <button className="btn bg-[#ffd322] text-black" disabled={loading}>{loading? (<span className="inline-flex items-center gap-2"><Spinner /> Guardando...</span>) :'Crear'}</button>
             </div>
           </form>
         </Card>
