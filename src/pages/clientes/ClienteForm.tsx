@@ -61,7 +61,7 @@ export function ClienteForm({ mode }: { mode: 'create' | 'edit' }) {
           </div>
           <div>
             <label className="label text-[#5B6672]">Correo</label>
-            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="email" name="correo" value={form.correo || ''} onChange={onChange} />
+            <input className="input bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" type="email" name="correo" value={form.correo || ''} onChange={onChange} pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" />
           </div>
           <div>
             <label className="label text-[#5B6672]">Dirección</label>
@@ -76,4 +76,3 @@ export function ClienteForm({ mode }: { mode: 'create' | 'edit' }) {
     </div>
   )
 }
-
