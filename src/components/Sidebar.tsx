@@ -74,6 +74,7 @@ export function Sidebar() {
         <SideLink to="/facturacion" icon={<FileText size={18} />} label="Facturación" collapsed={collapsed} disabled={!hasPermission(['ADMINISTRADOR', 'SECRETARIA'])} />
         <SideLink to="/caja" icon={<FileText size={18} />} label="Caja" collapsed={collapsed} disabled={!hasPermission(['ADMINISTRADOR', 'SECRETARIA'])} />
         <SideLink to="/cierres" icon={<CalendarCheck size={18} />} label="Cierres" collapsed={collapsed} disabled={!hasPermission(['ADMINISTRADOR', 'SECRETARIA'])} />
+        <SideLink to="/cierres/generar" icon={<CalendarCheck size={18} />} label="Generar Cierre" collapsed={collapsed} disabled={!hasPermission(['ADMINISTRADOR'])} isSubmenu />
         <CollapsibleSideLink
           icon={<Book size={18} />}
           label="Catálogos"
