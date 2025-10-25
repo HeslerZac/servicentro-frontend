@@ -3,9 +3,7 @@ import { api } from '../lib/api'
 
 export type FiltrosOrden = {
   estado?: 'EN_CURSO' | 'FINALIZADA' | 'CANCELADA'
-  desde?: string
-  hasta?: string
-  q?: string
+  search?: string
 }
 
 export function useOrdenes() {
@@ -18,9 +16,7 @@ export function useOrdenes() {
         const { data } = await api.get('/ordenes', {
           params: {
             estado: filtros.estado,
-            fechaDesde: filtros.desde,
-            fechaHasta: filtros.hasta,
-            q: filtros.q,
+            search: filtros.search,
           },
         })
         return (data.items ?? data) as Array<{

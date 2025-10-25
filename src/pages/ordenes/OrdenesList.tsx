@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useOrdenes, type FiltrosOrden } from '../../hooks/useOrdenes'
 import { EstadoPill } from '../../components/ui/EstadoPill'
@@ -7,6 +7,7 @@ import { useToast } from '../../components/ui/Toast'
 import { DataTable } from '../../components/ui/DataTable'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Card, CardHeader } from '../../components/ui/Card'
+import { useDebounce } from '../../hooks/useDebounce'
 
 const ESTADOS = ['TODAS', 'EN_CURSO', 'FINALIZADA', 'CANCELADA'] as const
 type EstadoChip = typeof ESTADOS[number]
@@ -23,18 +24,17 @@ type Orden = {
 export function OrdenesList() {
   const [sp, setSp] = useSearchParams()
   const estadoChip: EstadoChip = (sp.get('estado') as EstadoChip) || 'EN_CURSO'
-  const desde = sp.get('desde') || ''
-  const hasta = sp.get('hasta') || ''
   const q = sp.get('q') || ''
+
+  const [searchTerm, setSearchTerm] = useState(q)
+  const debouncedSearchTerm = useDebounce(searchTerm, 500)
 
   const filtros: FiltrosOrden = useMemo(
     () => ({
       estado: estadoChip === 'TODAS' ? undefined : (estadoChip as FiltrosOrden['estado']),
-      desde: desde || undefined,
-      hasta: hasta || undefined,
-      q: q || undefined,
+      search: debouncedSearchTerm || undefined,
     }),
-    [estadoChip, desde, hasta, q],
+    [estadoChip, debouncedSearchTerm],
   )
 
   const ordenesHook = useOrdenes()
@@ -149,16 +149,16 @@ export function OrdenesList() {
           })}
         </div>
         <div className="flex items-center gap-2">
-          <label className="text-sm text-[#5B6672]">Desde</label>
-          <input type="date" value={desde} onChange={(e) => setParam('desde', e.target.value)} className="border rounded px-2 py-1 text-sm bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" />
-          <label className="text-sm text-[#5B6672]">Hasta</label>
-          <input type="date" value={hasta} onChange={(e) => setParam('hasta', e.target.value)} className="border rounded px-2 py-1 text-sm bg-[#D9D9D9] text-[#9F9F9F] placeholder:text-[#D9D9D9]" />
+          <input
+            type="text"
+            className="input"
+            placeholder="Buscar por número, cliente, fecha..."
+            value={searchTerm}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
+          />
         </div>
       </div>
-            <DataTable columns={columns} data={data} />
-          </Card>
-        )
-      }
-      
-
-
+      <DataTable columns={columns} data={data} />
+    </Card>
+  )
+}

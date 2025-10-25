@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useVentas } from '../../hooks/useVentas'
 import { Card, CardHeader } from '../../components/ui/Card'
@@ -6,6 +6,7 @@ import { DataTable } from '../../components/ui/DataTable'
 import type { ColumnDef } from '@tanstack/react-table'
 import { formatQ } from '../../lib/format'
 import { exportToCsv } from '../../lib/csv'
+import { useDebounce } from '../../hooks/useDebounce'
 
 type Venta = {
   id: string
@@ -19,10 +20,11 @@ type Venta = {
 
 export default function VentasListado() {
   const [sp, setSp] = useSearchParams()
-  const desde = sp.get('desde') || ''
-  const hasta = sp.get('hasta') || ''
-  const qtext = sp.get('q') || ''
-  const ventas = useVentas().list({ desde: desde || undefined, hasta: hasta || undefined, q: qtext || undefined })
+
+  const [searchTerm, setSearchTerm] = useState('')
+  const debouncedSearchTerm = useDebounce(searchTerm, 500)
+
+  const ventas = useVentas().list({ search: debouncedSearchTerm || undefined })
   const data = ventas.data || []
 
   const columns = useMemo<ColumnDef<Venta>[]>(() => [
@@ -70,9 +72,14 @@ export default function VentasListado() {
   return (
     <Card>
       <CardHeader title={`Ventas (${data.length})`} actions={<button className="btn btn-secondary" onClick={handleExport}>Exportar CSV</button>} />
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <input className="input" type="date" value={desde} onChange={(e) => { const p = new URLSearchParams(sp); if (e.target.value) p.set('desde', e.target.value); else p.delete('desde'); setSp(p, { replace: true }) }} />
-        <input className="input" type="date" value={hasta} onChange={(e) => { const p = new URLSearchParams(sp); if (e.target.value) p.set('hasta', e.target.value); else p.delete('hasta'); setSp(p, { replace: true }) }} />
+      <div className="p-4">
+        <input
+          type="text"
+          className="input"
+          placeholder="Buscar por número, cliente, fecha..."
+          value={searchTerm}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchTerm(e.target.value)}
+        />
       </div>
       <DataTable columns={columns} data={data} />
     </Card>
